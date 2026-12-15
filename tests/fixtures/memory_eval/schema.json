@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motoko:memory-eval-v1",
+  "title": "Motoko text memory evaluation fixtures",
+  "description": "Structural schema. The stdlib schema.py validator additionally checks unique IDs, family splits, authority, checkpoint visibility, and exact supporting spans. Unsupported versions require explicit source regeneration/adaptation.",
+  "type": "object",
+  "required": ["schema", "rubric", "dataset", "scenarios"],
+  "properties": {
+    "schema": {"const": "memory-eval-v1"},
+    "rubric": {"const": "grounding-v1"},
+    "dataset": {"type": "string"},
+    "scenarios": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scenario"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["id", "session", "role", "text", "reported_at", "available_at", "authority"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z0-9_.:-]+$"},
+        "session": {"type": "string"},
+        "role": {"enum": ["user", "assistant", "document"]},
+        "text": {"type": "string"},
+        "reported_at": {"type": ["string", "null"]},
+        "event_at": {"type": ["string", "null"]},
+        "available_at": {"type": "integer", "minimum": 0},
+        "authority": {"type": "string"},
+        "supersedes": {"type": "array", "items": {"type": "string"}},
+        "conflicts_with": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "query", "query_time", "checkpoint", "answerability", "facts", "support", "evidence_sets", "scoring", "rubric", "forbidden", "wrong_episode_sources"],
+      "properties": {
+        "id": {"type": "string"},
+        "query": {"type": "string"},
+        "query_time": {"type": "string"},
+        "checkpoint": {"type": "integer"},
+        "answerability": {"enum": ["answerable", "unanswerable", "ambiguous", "conflicting"]},
+        "facts": {"type": "array", "items": {
+          "type": "object", "required": ["value", "variants", "unit", "precision", "dimension"],
+          "properties": {"precision": {"enum": ["exact", "approximate", "unspecified"]}}
+        }},
+        "evidence_sets": {"type": "array", "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
+        "support": {"type": "array", "items": {
+          "type": "object", "required": ["source", "start", "end", "quote"],
+          "properties": {"source": {"type": "string"}, "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1}, "quote": {"type": "string", "minLength": 1}}
+        }},
+        "scoring": {"enum": ["structured", "rubric"]},
+        "rubric": {"const": "grounding-v1"}
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["id", "family", "track", "split", "realm", "difficulty", "sources", "questions"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+        "family": {"type": "string"},
+        "split": {"enum": ["dev", "heldout", "public"]},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+        "questions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/question"}}
+      }
+    }
+  }
+}

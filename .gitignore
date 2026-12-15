@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/.direnv/
+/result
+/result-*
+/evaluation-runs/
+/evaluation-cache/

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motoko:memory-eval-v2",
+  "title": "Motoko fictional multi-project memory evaluation",
+  "description": "The stdlib validator also checks disjoint families, memberships, policy, checkpoint visibility, lifecycle order and source spans.",
+  "type": "object",
+  "required": ["schema", "rubric", "dataset", "scenarios"],
+  "properties": {
+    "schema": {"const": "memory-eval-v2"},
+    "rubric": {"const": "grounding-v1"},
+    "dataset": {"type": "string"},
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "split", "track", "realm", "projects", "sessions", "target", "sources", "lifecycle", "questions"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "family": {"type": "string"},
+          "split": {"enum": ["dev", "heldout"]},
+          "track": {"const": "synthetic-shared-memory"},
+          "realm": {"type": "string"},
+          "projects": {
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object", "required": ["id", "name", "policy"],
+              "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string", "minLength": 1},
+                "policy": {"enum": ["inherit", "shared", "isolated"]}
+              }
+            }
+          },
+          "sessions": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["id", "project"],
+              "properties": {"id": {"$ref": "#/$defs/id"}, "project": {"$ref": "#/$defs/id"}}
+            }
+          },
+          "target": {
+            "type": "object", "required": ["chat", "project"],
+            "properties": {"chat": {"$ref": "#/$defs/id"}, "project": {"$ref": "#/$defs/id"}}
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:motoko:memory-eval-v1#/$defs/source",
+              "properties": {"role": {"enum": ["user", "assistant"]}}
+            }
+          },
+          "outside_distractor": {"type": "string", "pattern": "\\{n\\}"},
+          "lifecycle": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+          "questions": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "$ref": "urn:motoko:memory-eval-v1#/$defs/question",
+              "required": ["shared_metrics"],
+              "properties": {"shared_metrics": {"$ref": "#/$defs/metrics"}}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,80}$"},
+    "phrases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "operation": {
+      "type": "object", "required": ["operation", "reported_at", "available_at"],
+      "properties": {
+        "operation": {"enum": ["remember", "edit-memory", "project-policy", "replace-source", "delete-session"]},
+        "reported_at": {"type": "string"},
+        "available_at": {"type": "integer", "minimum": 0},
+        "session": {"$ref": "#/$defs/id"},
+        "source": {"type": "string"},
+        "policy": {"enum": ["shared", "isolated"]},
+        "text": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"operation": {"const": "replace-source"}}}, "then": {"required": ["source", "text"]}, "else": {"required": ["session"]}},
+        {"if": {"properties": {"operation": {"enum": ["remember", "edit-memory"]}}}, "then": {"required": ["text"]}},
+        {"if": {"properties": {"operation": {"const": "project-policy"}}}, "then": {"required": ["policy"]}}
+      ]
+    },
+    "metrics": {
+      "type": "object", "required": ["workload"],
+      "properties": {
+        "workload": {"enum": ["local", "mixed"]},
+        "local_support": {"$ref": "#/$defs/phrases"},
+        "circumstance_sources": {"$ref": "#/$defs/phrases"},
+        "circumstance_mentions": {"$ref": "#/$defs/phrases"},
+        "irrelevant_mentions": {"$ref": "#/$defs/phrases"},
+        "withheld_sources": {"$ref": "#/$defs/phrases"},
+        "withheld_canaries": {"$ref": "#/$defs/phrases"},
+        "formation_withheld_sources": {"$ref": "#/$defs/phrases"},
+        "formation_withheld_canaries": {"$ref": "#/$defs/phrases"},
+        "reviewed_record": {"type": "boolean"}
+      }
+    }
+  }
+}

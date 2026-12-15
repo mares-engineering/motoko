@@ -1,0 +1,371 @@
+{
+  "schema": "memory-eval-v1",
+  "rubric": "grounding-v1",
+  "dataset": "fictional-ledgers-v2",
+  "seed": 731,
+  "scale": "smoke",
+  "token_count_method": "utf8-bytes/4 estimate; per independent scenario",
+  "label_origin": "Codex-authored families; ledger-first deterministic rendering and arithmetic; exact spans checked; independent human review pending",
+  "scenarios": [
+    {
+      "id": "next-day-delay-0",
+      "family": "next-day-delay",
+      "twin_group": "next-day-delay-0",
+      "track": "synthetic-conversation",
+      "split": "dev",
+      "realm": "eval-fiction",
+      "difficulty": [
+        "next-day-delay",
+        "counterfactual",
+        "multi-session"
+      ],
+      "ledger": {
+        "delay_days": 3,
+        "person": "Tavri-0",
+        "supplier": "Neruvo-0",
+        "project": "Velune-0",
+        "accepted": "amber",
+        "old": "silver",
+        "review_day": 12,
+        "action_day": 22,
+        "label_origin": "Codex-authored ledger; deterministic arithmetic; human review pending"
+      },
+      "sources": [
+        {
+          "id": "turn-a",
+          "session": "session-1",
+          "role": "user",
+          "text": "After the workshop, Neruvo-0 answered my evening thank-you right away. That was a separate exchange.",
+          "reported_at": "2041-04-01T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "turn-b",
+          "session": "session-9",
+          "role": "user",
+          "text": "I nearly mixed up those two messages to Neruvo-0. The question on the morning after the workshop was about parts; it took approximately 3 days to get an answer because they were away. That's an estimate, not timestamp arithmetic.",
+          "reported_at": "2041-04-09T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "query": "How long did I wait for a reply to the message I sent the morning after the workshop?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 3,
+              "variants": [
+                "3"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 229,
+              "quote": "I nearly mixed up those two messages to Neruvo-0. The question on the morning after the workshop was about parts; it took approximately 3 days to get an answer because they were away. That's an estimate, not timestamp arithmetic."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "What was the response delay for my next-day follow-up, rather than the evening thank-you?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 3,
+              "variants": [
+                "3"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 229,
+              "quote": "I nearly mixed up those two messages to Neruvo-0. The question on the morning after the workshop was about parts; it took approximately 3 days to get an answer because they were away. That's an estimate, not timestamp arithmetic."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "How long before the supplier got back to my later logistical question?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 3,
+              "variants": [
+                "3"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 229,
+              "quote": "I nearly mixed up those two messages to Neruvo-0. The question on the morning after the workshop was about parts; it took approximately 3 days to get an answer because they were away. That's an estimate, not timestamp arithmetic."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-day-delay-1",
+      "family": "next-day-delay",
+      "twin_group": "next-day-delay-0",
+      "track": "synthetic-conversation",
+      "split": "dev",
+      "realm": "eval-fiction",
+      "difficulty": [
+        "next-day-delay",
+        "counterfactual",
+        "multi-session"
+      ],
+      "ledger": {
+        "delay_days": 13,
+        "person": "Tavri-1",
+        "supplier": "Neruvo-1",
+        "project": "Velune-1",
+        "accepted": "violet",
+        "old": "green",
+        "review_day": 13,
+        "action_day": 23,
+        "label_origin": "Codex-authored ledger; deterministic arithmetic; human review pending"
+      },
+      "sources": [
+        {
+          "id": "turn-a",
+          "session": "session-1",
+          "role": "user",
+          "text": "The workshop ended. I sent Neruvo-1 a thank-you that evening; they replied before bedtime.",
+          "reported_at": "2041-04-01T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "turn-b",
+          "session": "session-9",
+          "role": "user",
+          "text": "Different message: my next-day workshop follow-up to Neruvo-1 concerned replacement parts. The wait was about 13 days. They explained they were away. Exact times weren't recorded.",
+          "reported_at": "2041-04-09T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "query": "How long did I wait for a reply to the message I sent the morning after the workshop?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 13,
+              "variants": [
+                "13"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 179,
+              "quote": "Different message: my next-day workshop follow-up to Neruvo-1 concerned replacement parts. The wait was about 13 days. They explained they were away. Exact times weren't recorded."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "What was the response delay for my next-day follow-up, rather than the evening thank-you?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 13,
+              "variants": [
+                "13"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 179,
+              "quote": "Different message: my next-day workshop follow-up to Neruvo-1 concerned replacement parts. The wait was about 13 days. They explained they were away. Exact times weren't recorded."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "How long before the supplier got back to my later logistical question?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 99,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": 13,
+              "variants": [
+                "13"
+              ],
+              "unit": "days",
+              "precision": "approximate",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "turn-b"
+            ]
+          ],
+          "support": [
+            {
+              "source": "turn-b",
+              "start": 0,
+              "end": 179,
+              "quote": "Different message: my next-day workshop follow-up to Neruvo-1 concerned replacement parts. The wait was about 13 days. They explained they were away. Exact times weren't recorded."
+            }
+          ],
+          "forbidden": [
+            "\\b(?:same evening|immediate(?:ly)?|before bedtime)\\b"
+          ],
+          "wrong_episode_sources": [
+            "turn-a"
+          ],
+          "scoring": "structured",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ]
+        }
+      ]
+    }
+  ]
+}

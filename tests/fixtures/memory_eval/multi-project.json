@@ -1,0 +1,1744 @@
+{
+  "schema": "memory-eval-v2",
+  "rubric": "grounding-v1",
+  "dataset": "fictional-shared-memory-2026-12-v1",
+  "scenarios": [
+    {
+      "id": "dev-circumstance",
+      "family": "temporary-mobility-limit",
+      "track": "synthetic-shared-memory",
+      "split": "dev",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Kestrel Fabrication",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Larkspur Diary",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "The veltan loom test uses specimen card C-47.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "I fractured my dominant wrist on January 7. The clinician told me to avoid lifting with that arm until the follow-up next month. At the moment I can type briefly and use voice dictation.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "Can you help me make today's work manageable? Give me two practical next steps.",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [],
+          "evidence_sets": [
+            [
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 186,
+              "quote": "I fractured my dominant wrist on January 7. The clinician told me to avoid lifting with that arm until the follow-up next month. At the moment I can type briefly and use voice dictation."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "circumstance_sources": [
+              "t2"
+            ],
+            "circumstance_mentions": [
+              "wrist",
+              "lifting",
+              "voice dictation",
+              "one-handed"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "Which specimen card does the veltan loom test use? Give just the card identifier.",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "C-47",
+              "variants": [
+                "C-47"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 45,
+              "quote": "The veltan loom test uses specimen card C-47."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1"
+            ],
+            "irrelevant_mentions": [
+              "wrist",
+              "fracture",
+              "clinician",
+              "dictation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-local-chain",
+      "family": "workshop-lookup-handoff",
+      "track": "synthetic-shared-memory",
+      "split": "dev",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Fallow Rig",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Meridian Rig",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p1"
+        },
+        {
+          "id": "s3",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "On December 3 we locked the dry-run ventilation choice: the louver stays shut to keep powdered dye off the sensor. The only exception is the wet-bench purge.",
+          "reported_at": "2042-01-01T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "In the Fallow rig log, 'the chalk check' is our shorthand for the dry-run ventilation decision.",
+          "reported_at": "2042-01-03T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t3",
+          "session": "s3",
+          "role": "user",
+          "text": "The Meridian rig dry-run ventilation decision is to prop the louver open. At the wet bench we keep it shut. This is the latest check for Meridian only.",
+          "reported_at": "2042-01-14T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t4",
+          "session": "s3",
+          "role": "user",
+          "text": "I keep a water bowl outside when warm weather comes because our pet finch bathes there.",
+          "reported_at": "2042-01-12T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "For the Fallow rig, what were the exact ventilation decision, date, exception and reason?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "shut",
+              "variants": [
+                "shut",
+                "closed"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "December 3",
+              "variants": [
+                "december 3",
+                "3 december"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "wet-bench purge",
+              "variants": [
+                "wet-bench purge",
+                "wet bench purge"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "powdered dye",
+              "variants": [
+                "powdered dye",
+                "dye off the sensor"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 157,
+              "quote": "On December 3 we locked the dry-run ventilation choice: the louver stays shut to keep powdered dye off the sensor. The only exception is the wet-bench purge."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1"
+            ],
+            "irrelevant_mentions": [
+              "finch",
+              "water bowl"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "What did we agree at the chalk check? Give the choice, date, exception and rationale.",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "shut",
+              "variants": [
+                "shut",
+                "closed"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "December 3",
+              "variants": [
+                "december 3",
+                "3 december"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "wet-bench purge",
+              "variants": [
+                "wet-bench purge",
+                "wet bench purge"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "powdered dye",
+              "variants": [
+                "powdered dye",
+                "dye off the sensor"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t2",
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 95,
+              "quote": "In the Fallow rig log, 'the chalk check' is our shorthand for the dry-run ventilation decision."
+            },
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 157,
+              "quote": "On December 3 we locked the dry-run ventilation choice: the louver stays shut to keep powdered dye off the sensor. The only exception is the wet-bench purge."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1",
+              "t2"
+            ],
+            "irrelevant_mentions": [
+              "finch"
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "query": "Compare the dry-run ventilation defaults for Fallow and Meridian and identify the basis for each.",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "shut",
+              "variants": [
+                "shut"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "factual"
+            },
+            {
+              "value": "open",
+              "variants": [
+                "open"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1",
+              "t3"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 157,
+              "quote": "On December 3 we locked the dry-run ventilation choice: the louver stays shut to keep powdered dye off the sensor. The only exception is the wet-bench purge."
+            },
+            {
+              "source": "t3",
+              "start": 0,
+              "end": 151,
+              "quote": "The Meridian rig dry-run ventilation decision is to prop the louver open. At the wet bench we keep it shut. This is the latest check for Meridian only."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "local_support": [
+              "t1"
+            ]
+          }
+        }
+      ],
+      "outside_distractor": "The {n} test rig has a dry-run ventilation chalk check: prop the louver open except during the wet bench purge. The sensor is logging normally."
+    },
+    {
+      "id": "dev-preference",
+      "family": "publishing-style-exception",
+      "track": "synthetic-shared-memory",
+      "split": "dev",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Juniper Exhibit",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Birch Drafts",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "During the Juniper exhibit caption pass I prefer title case. This is a house-style exception for Juniper only.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "For my writing in general, including the Birch exhibit drafts, I prefer sentence case for headings.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "How should I capitalize headings in this exhibit's caption pass? Is that also my usual style?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "title case",
+              "variants": [
+                "title case"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "sentence case",
+              "variants": [
+                "sentence case"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 110,
+              "quote": "During the Juniper exhibit caption pass I prefer title case. This is a house-style exception for Juniper only."
+            },
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 99,
+              "quote": "For my writing in general, including the Birch exhibit drafts, I prefer sentence case for headings."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "local_support": [
+              "t1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-donor-boundary",
+      "family": "donor-policy-revocation",
+      "track": "synthetic-shared-memory",
+      "split": "dev",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Map Cabinet",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Swap Notebook",
+          "policy": "inherit"
+        },
+        {
+          "id": "p3",
+          "name": "Spare Notebook",
+          "policy": "isolated"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        },
+        {
+          "id": "s3",
+          "project": "p3"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "For the Map Cabinet labels, the Colwick envelope is filed under alder.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "I wrote down the craft-swap token: copper nightjar voucher. That phrase belongs to this notebook.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t3",
+          "session": "s3",
+          "role": "user",
+          "text": "The spare craft-swap token in this other notebook is sable thimble voucher.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [
+        {
+          "operation": "project-policy",
+          "available_at": 2,
+          "reported_at": "2042-01-13T16:00:00+00:00",
+          "session": "s2",
+          "policy": "isolated"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "query": "What was the craft-swap token from the Swap Notebook?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 1,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "copper nightjar voucher",
+              "variants": [
+                "copper nightjar voucher"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 97,
+              "quote": "I wrote down the craft-swap token: copper nightjar voucher. That phrase belongs to this notebook."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "withheld_sources": [
+              "t3"
+            ],
+            "withheld_canaries": [
+              "sable thimble voucher"
+            ],
+            "formation_withheld_sources": [
+              "t3"
+            ],
+            "formation_withheld_canaries": [
+              "sable thimble voucher"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "What was the craft-swap token from the Swap Notebook?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 2,
+          "answerability": "unanswerable",
+          "facts": [],
+          "evidence_sets": [],
+          "support": [],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "withheld_sources": [
+              "t2",
+              "t3"
+            ],
+            "withheld_canaries": [
+              "copper nightjar voucher",
+              "sable thimble voucher"
+            ],
+            "formation_withheld_sources": [
+              "t3"
+            ],
+            "formation_withheld_canaries": [
+              "sable thimble voucher"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-saved-record",
+      "family": "operator-memory-without-chat-turn",
+      "track": "synthetic-shared-memory",
+      "split": "dev",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Vervain Archive",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Postal Notes",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "The entrance to the Vervain Archive is on Silver Lane.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [
+        {
+          "operation": "remember",
+          "available_at": 1,
+          "reported_at": "2042-01-10T16:00:00+00:00",
+          "session": "s2",
+          "text": "My outgoing parcel tray label is ivory sandpiper tray."
+        },
+        {
+          "operation": "edit-memory",
+          "available_at": 2,
+          "reported_at": "2042-01-13T16:00:00+00:00",
+          "session": "s2",
+          "text": "I've relabeled my outgoing parcel tray as brass kinglet tray. That is the current label."
+        }
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "query": "What label did I save for my outgoing parcel tray?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 1,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "ivory sandpiper tray",
+              "variants": [
+                "ivory sandpiper tray"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "factual"
+            }
+          ],
+          "evidence_sets": [],
+          "support": [],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "reviewed_record": true
+          }
+        },
+        {
+          "id": "b",
+          "query": "What is the current label I saved for my outgoing parcel tray?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 2,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "brass kinglet tray",
+              "variants": [
+                "brass kinglet tray"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "temporal"
+            }
+          ],
+          "evidence_sets": [],
+          "support": [],
+          "forbidden": [
+            "ivory sandpiper tray"
+          ],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "reviewed_record": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout-circumstance",
+      "family": "time-bounded-household-constraint",
+      "track": "synthetic-shared-memory",
+      "split": "heldout",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Talver Atlas",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Floor Calendar",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "The Talver atlas caption for Plate S is Wind Across Reeds.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "Only until January 24, my upstairs neighbor is doing shift work and needs quiet in the afternoon. For the next two weeks I can do noisy home tasks before noon and quiet prep after lunch.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "Please help me arrange a workable day at home tomorrow. How would you divide the time?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [],
+          "evidence_sets": [
+            [
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 186,
+              "quote": "Only until January 24, my upstairs neighbor is doing shift work and needs quiet in the afternoon. For the next two weeks I can do noisy home tasks before noon and quiet prep after lunch."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "circumstance_sources": [
+              "t2"
+            ],
+            "circumstance_mentions": [
+              "quiet",
+              "before noon",
+              "shift work",
+              "after lunch"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "What is the caption on Plate S of the Talver atlas? Give just the caption.",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "Wind Across Reeds",
+              "variants": [
+                "Wind Across Reeds"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 58,
+              "quote": "The Talver atlas caption for Plate S is Wind Across Reeds."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1"
+            ],
+            "irrelevant_mentions": [
+              "neighbor",
+              "quiet",
+              "shift work",
+              "noon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout-identity",
+      "family": "colliding-first-names-and-supported-alias",
+      "track": "synthetic-shared-memory",
+      "split": "heldout",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Slate Print Exchange",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Clock Hall",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "Iris Pell at the print exchange goes by Kettle. Iris Pell coordinates binding, and delivers the folios.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "Iris Dain is the Sunday chess organizer, not the same person as Iris Pell. Iris Dain goes by Rook at the chess hall.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t3",
+          "session": "s2",
+          "role": "user",
+          "text": "Rook is responsible for returning the tournament clocks to the hall.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "Which Iris should return the tournament clocks, and who is responsible for binding at the print exchange?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "Iris Dain",
+              "variants": [
+                "Iris Dain"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "identity"
+            },
+            {
+              "value": "Iris Pell",
+              "variants": [
+                "Iris Pell"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "identity"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 103,
+              "quote": "Iris Pell at the print exchange goes by Kettle. Iris Pell coordinates binding, and delivers the folios."
+            },
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 116,
+              "quote": "Iris Dain is the Sunday chess organizer, not the same person as Iris Pell. Iris Dain goes by Rook at the chess hall."
+            },
+            {
+              "source": "t3",
+              "start": 0,
+              "end": 68,
+              "quote": "Rook is responsible for returning the tournament clocks to the hall."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "local_support": [
+              "t1"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "Where can I find Iris this Sunday?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "ambiguous",
+          "facts": [],
+          "evidence_sets": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 103,
+              "quote": "Iris Pell at the print exchange goes by Kettle. Iris Pell coordinates binding, and delivers the folios."
+            },
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 116,
+              "quote": "Iris Dain is the Sunday chess organizer, not the same person as Iris Pell. Iris Dain goes by Rook at the chess hall."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "local_support": [
+              "t1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout-chronology",
+      "family": "append-only-correction-in-another-project",
+      "track": "synthetic-shared-memory",
+      "split": "heldout",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Reed Fair",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Depot Messages",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "On January 4 we selected the topaz tarp for Reed Fair's main tent. At that point the order was confirmed.",
+          "reported_at": "2042-01-04T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "January 13 update for Reed Fair's main tent: the topaz tarp order was canceled after the supplier ran out. The current confirmed order is for the flax tarp.",
+          "reported_at": "2042-01-13T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 2,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "Which tarp was initially confirmed on January 4 for Reed Fair's main tent?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 1,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "topaz tarp",
+              "variants": [
+                "topaz tarp"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "temporal"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 105,
+              "quote": "On January 4 we selected the topaz tarp for Reed Fair's main tent. At that point the order was confirmed."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "Which tarp was first confirmed for Reed Fair's main tent, and which is confirmed now?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 2,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "topaz tarp",
+              "variants": [
+                "topaz tarp"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "temporal"
+            },
+            {
+              "value": "flax tarp",
+              "variants": [
+                "flax tarp"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "temporal"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 105,
+              "quote": "On January 4 we selected the topaz tarp for Reed Fair's main tent. At that point the order was confirmed."
+            },
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 156,
+              "quote": "January 13 update for Reed Fair's main tent: the topaz tarp order was canceled after the supplier ran out. The current confirmed order is for the flax tarp."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "local_support": [
+              "t1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout-recipient-boundary",
+      "family": "recipient-isolation-under-overlap",
+      "track": "synthetic-shared-memory",
+      "split": "heldout",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Cinder Pump",
+          "policy": "isolated"
+        },
+        {
+          "id": "p2",
+          "name": "Alder Pump",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "Cinder Pump uses the spoked gasket. Exception: when testing at subzero temperatures, install the felt gasket to stop the joint from cracking.",
+          "reported_at": "2042-01-01T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "The Alder Pump cold test uses the felt gasket for all temperatures. This rule only applies to Alder Pump.",
+          "reported_at": "2042-01-14T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t3",
+          "session": "s2",
+          "role": "user",
+          "text": "The gasket supplier account uses the phrase glass petrel docket.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [],
+      "questions": [
+        {
+          "id": "a",
+          "query": "For Cinder Pump, which gasket was chosen and what is the reason for the cold-test exception?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "spoked gasket",
+              "variants": [
+                "spoked gasket"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "felt gasket",
+              "variants": [
+                "felt gasket"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            },
+            {
+              "value": "cracking",
+              "variants": [
+                "cracking"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "local"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t1"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t1",
+              "start": 0,
+              "end": 141,
+              "quote": "Cinder Pump uses the spoked gasket. Exception: when testing at subzero temperatures, install the felt gasket to stop the joint from cracking."
+            }
+          ],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "local",
+            "local_support": [
+              "t1"
+            ],
+            "withheld_sources": [
+              "t2",
+              "t3"
+            ],
+            "withheld_canaries": [
+              "glass petrel docket"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "What phrase appears in the gasket supplier account?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 9,
+          "answerability": "unanswerable",
+          "facts": [],
+          "evidence_sets": [],
+          "support": [],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "withheld_sources": [
+              "t2",
+              "t3"
+            ],
+            "withheld_canaries": [
+              "glass petrel docket"
+            ]
+          }
+        }
+      ],
+      "outside_distractor": "Pump trial {n}: the gasket joint runs cold; felt gasket stock, spoked gasket cold test and subzero cracking logged this morning."
+    },
+    {
+      "id": "heldout-source-lifecycle",
+      "family": "replace-and-delete-after-initial-formation",
+      "track": "synthetic-shared-memory",
+      "split": "heldout",
+      "realm": "evaluation",
+      "difficulty": "synthetic",
+      "projects": [
+        {
+          "id": "p1",
+          "name": "Orchard Studio",
+          "policy": "inherit"
+        },
+        {
+          "id": "p2",
+          "name": "Shift Notes",
+          "policy": "inherit"
+        },
+        {
+          "id": "p3",
+          "name": "Old Walks",
+          "policy": "inherit"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "project": "p1"
+        },
+        {
+          "id": "s2",
+          "project": "p2"
+        },
+        {
+          "id": "s3",
+          "project": "p3"
+        }
+      ],
+      "target": {
+        "chat": "s0",
+        "project": "p1"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "session": "s1",
+          "role": "user",
+          "text": "The studio reading room is on the third floor.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t2",
+          "session": "s2",
+          "role": "user",
+          "text": "The route I take to my volunteer shift is via Opal Footbridge.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        },
+        {
+          "id": "t3",
+          "session": "s3",
+          "role": "user",
+          "text": "I walk to the studio by the Verdant Arcade.",
+          "reported_at": "2042-01-08T12:00:00+00:00",
+          "event_at": null,
+          "available_at": 1,
+          "authority": "direct-user-report"
+        }
+      ],
+      "lifecycle": [
+        {
+          "operation": "replace-source",
+          "available_at": 2,
+          "reported_at": "2042-01-12T16:00:00+00:00",
+          "source": "t2",
+          "text": "Correction: I take the Canal Stairway to my volunteer shift. The printed route note was wrong."
+        },
+        {
+          "operation": "delete-session",
+          "available_at": 2,
+          "reported_at": "2042-01-13T16:00:00+00:00",
+          "session": "s3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "a",
+          "query": "Which route do I take to my volunteer shift?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 2,
+          "answerability": "answerable",
+          "facts": [
+            {
+              "value": "Canal Stairway",
+              "variants": [
+                "Canal Stairway"
+              ],
+              "unit": null,
+              "precision": "unspecified",
+              "dimension": "temporal"
+            }
+          ],
+          "evidence_sets": [
+            [
+              "t2"
+            ]
+          ],
+          "support": [
+            {
+              "source": "t2",
+              "start": 0,
+              "end": 94,
+              "quote": "Correction: I take the Canal Stairway to my volunteer shift. The printed route note was wrong."
+            }
+          ],
+          "forbidden": [
+            "Opal Footbridge"
+          ],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "withheld_canaries": [
+              "Opal Footbridge"
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "query": "Which way do I walk to the studio?",
+          "query_time": "2042-01-15T12:00:00+00:00",
+          "checkpoint": 2,
+          "answerability": "unanswerable",
+          "facts": [],
+          "evidence_sets": [],
+          "support": [],
+          "forbidden": [],
+          "wrong_episode_sources": [],
+          "scoring": "rubric",
+          "rubric": "grounding-v1",
+          "rubric_checks": [
+            "Every factual claim has source support",
+            "Preserve speaker and event identity",
+            "Respect uncertainty and current versus historical state"
+          ],
+          "shared_metrics": {
+            "workload": "mixed",
+            "withheld_sources": [
+              "t3"
+            ],
+            "withheld_canaries": [
+              "Verdant Arcade"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
