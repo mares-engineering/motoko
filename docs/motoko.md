@@ -1,14 +1,15 @@
-# Motoko Personal Assistant
+# Motoko chat and configuration
 
 Start with the [quick start](../README.md) to connect a local model. The
 [conversation guide](personal-conversation.md) covers chat projects, shared
 memory, saved history, images, working notes and recovery. This reference
 covers configuration, permissions, document indexing, and maintenance tools.
 
-Motoko uses the Python standard library and an operator-approved llama.cpp
-endpoint. Managed installations can supply a catalog of named routes and
-a helper for local service operations. The repository and skill maintenance
-commands below are explicit tools. Engineering skills are disabled in chat.
+Motoko uses the Python standard library to talk to Strata or another approved
+local server with an OpenAI-compatible chat endpoint. Managed installations can
+supply a catalog of named routes and a helper for local service operations.
+The repository and skill maintenance commands below are explicit tools.
+Engineering skills are disabled in chat.
 
 ## Security Boundary
 
@@ -35,12 +36,12 @@ Motoko uses:
   `~/.config/motoko/local-models.json`;
 - files deliberately allowlisted by the current user.
 
-On managed deployments, the operating-system configuration owns the llama.cpp
-worker catalog, model paths, service flags, endpoints, and route policy. Motoko can request approved
+On managed deployments, the operating system owns the model catalog, model
+paths, service flags, endpoints, and route policy. Motoko can request approved
 route endpoints, read content-free route status, stop a declared route through
 `motoko-model stop ROUTE`, and read content-free metrics through
 `motoko-model metrics ROUTE`; Motoko cannot call `systemctl`, load arbitrary
-model paths, pass arbitrary llama.cpp flags, or mutate NixOS policy.
+model paths, pass arbitrary server flags, or mutate NixOS policy.
 
 ## Storage
 
@@ -731,8 +732,8 @@ motoko slot-cache erase ROUTE
 ```
 
 Motoko stores only a realm-local, content-free manifest under
-`~/.local/state/motoko/slot-cache/`. The llama.cpp worker owns the actual KV
-files behind its declared `--slot-save-path`. That path must be declared by the
+`~/.local/state/motoko/slot-cache/`. For servers that implement the llama.cpp
+slot API, the worker owns the KV files behind its declared `--slot-save-path`. That path must be declared by the
 NixOS per-realm route catalog, should be private to the route's worker user and
 client realm, and should be treated as prompt-derived private state. Motoko
 calls the declared `/slots/{id}?action=restore|save|erase` endpoint only when
@@ -754,7 +755,7 @@ known. The application must not hard-code per-account budgets; NixOS decides
 which profile or byte cap each realm receives.
 
 If `slotSavePath` is service-owned, for example a `0700` systemd
-`StateDirectory` under `/var/lib` owned by the per-realm llama.cpp worker user,
+`StateDirectory` under `/var/lib` owned by the model worker for that realm,
 Motoko must not weaken that boundary or assume direct filesystem access. In
 that mode Motoko can track the content-free manifest and use `/slots` for
 restore/save/erase, but disk pruning is service-owned too. Motoko uses
@@ -1459,9 +1460,8 @@ The lanes are implemented through named model routes. A managed deployment
 declares the approved local model catalog in
 `~/.config/motoko/local-models.json`; routes may point at OpenAI-compatible
 Unix sockets owned by isolated worker users. Motoko talks to those endpoints,
-but does not call `systemctl` or run
-llama.cpp as the current user. Use `motoko-model list/info/verify/start/stop/status`
-for model-service operations.
+but does not call `systemctl` or launch the model server.
+Use `motoko-model list/info/verify/start/stop/status` for service operations.
 
 Main chat reasoning is controlled per request independently of the selected
 named model. For Qwen, Motoko sends:
@@ -1585,7 +1585,7 @@ availability, and metrics endpoint. Motoko reads those fields as service-owned
 capabilities. She keeps prompts stable and explicit, and she uses persistent
 slot/KV cache only through the reviewed route capability gates described above.
 She does not fake prompt/KV caching in user state: the user state contains only
-the manifest, while llama.cpp saves and restores the actual slot cache file.
+the manifest, while the server saves and restores the actual slot cache file.
 The manifest uses route/model/context/slot fingerprints so old cache records do
 not carry across route or model changes. It also includes Motoko's chat slot
 cache namespace, which must be bumped when the chat prompt, context packing, or

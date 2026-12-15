@@ -1,8 +1,8 @@
 # Codex Instructions for Motoko
 
-Motoko is a small local terminal assistant. It talks to an operator-approved
-llama.cpp OpenAI-compatible endpoint and is designed to stay simple,
-inspectable, and dependency-light.
+Motoko is a terminal chat app for local models. It uses Strata or another
+operator-approved local server with an OpenAI-compatible chat endpoint.
+Keep the client simple, inspectable, and dependency-light.
 
 ## Guiding Values
 

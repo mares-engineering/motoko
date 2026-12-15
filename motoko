@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Small local personal-assistant client for operator-approved model routes.
+"""Terminal chat client for operator-approved local model routes.
 
-Motoko intentionally uses only the Python standard library and the existing
-llama.cpp OpenAI-compatible endpoint.
+Motoko uses the Python standard library to talk to Strata or another
+local server with an OpenAI-compatible chat endpoint.
 """
 
 from __future__ import annotations
@@ -1106,7 +1106,7 @@ SLASH_COMMANDS = [
     ("/models [ROUTE]", "show local model service status"),
     ("/model-status [ROUTE]", "alias for /models"),
     ("/model-stop ROUTE", "stop a local model service through motoko-model"),
-    ("/model-metrics ROUTE", "show content-free llama.cpp route metrics from motoko-model"),
+    ("/model-metrics ROUTE", "show content-free model route metrics from motoko-model"),
     ("/slot-cache [ROUTE]", "show persistent slot/KV cache capability"),
     ("/slot-cache gc ROUTE", "ask motoko-model to prune service-owned slot files under cap"),
     ("/retrieval-eval", "run synthetic retrieval-grounding checks"),
@@ -17347,7 +17347,7 @@ def format_vector_doctor(index_id: str | None = None, conv: dict | None = None) 
         )
     else:
         lines.append(
-            "- Motoko is not filling the route cap; check env overrides or batch count before blaming llama.cpp"
+            "- Motoko is below the route cap. Check environment overrides and batch count."
         )
     lines.extend(
         [
@@ -23323,7 +23323,7 @@ HELP_SECTIONS = [
             ("/reasoning [PRESET]", "set off, low, medium, xhigh, or auto for this conversation"),
             ("/models [ROUTE]", "show local model service status from motoko-model"),
             ("/model-stop ROUTE", "stop a local model service through motoko-model"),
-            ("/model-metrics ROUTE", "show content-free llama.cpp route metrics from motoko-model"),
+            ("/model-metrics ROUTE", "show content-free model route metrics from motoko-model"),
             ("/slot-cache [ROUTE]", "show persistent slot/KV cache capability and manifest records"),
             ("/slot-cache gc ROUTE", "ask motoko-model to prune service-owned slot files under cap"),
             ("/slot-cache erase ROUTE", "erase a route's active slot through the declared slot endpoint"),
@@ -23521,7 +23521,7 @@ HELP_SECTIONS = [
             ("motoko model-routes", "show chat and background worker model routes"),
             ("motoko models [ROUTE]", "show local model service status from motoko-model"),
             ("motoko model-stop ROUTE", "stop a local model service through motoko-model"),
-            ("motoko model-metrics ROUTE", "show content-free llama.cpp route metrics from motoko-model"),
+            ("motoko model-metrics ROUTE", "show content-free model route metrics from motoko-model"),
             ("motoko slot-cache [ROUTE]", "show persistent slot/KV cache capability and manifest records"),
             ("motoko slot-cache gc ROUTE", "ask motoko-model to prune service-owned slot files under cap"),
             ("motoko slot-cache clear [ROUTE] --yes", "remove content-free slot-cache manifest records"),
@@ -29795,7 +29795,7 @@ def main(argv: list[str]) -> int:
     model_stop.add_argument("route", help="logical or catalog route name")
     model_stop.set_defaults(func=command_model_stop)
 
-    model_metrics = sub.add_parser("model-metrics", help="show content-free llama.cpp route metrics from motoko-model")
+    model_metrics = sub.add_parser("model-metrics", help="show content-free model route metrics from motoko-model")
     model_metrics.add_argument("route", help="logical or catalog route name")
     model_metrics.set_defaults(func=command_model_metrics)
 
